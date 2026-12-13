@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="validahost — criação de sites, aplicativos e sistemas sob medida para empresas que querem crescer no digital.">
+<link rel="icon" href="data:,">
+<title>validahost — Sites, Apps e Sistemas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#eef3f0; --surface:#ffffff; --surface2:#e3ece7; --ink:#0a1a16; --muted:#52665e;
+  --line:#d3ded8; --accent:#00a86b; --accent-ink:#ffffff; --lime:#c9f16f; --mint:#2ee6a8;
+  --dark:#06120e; --dark2:#0b2019; --dark-line:rgba(255,255,255,.13); --dark-muted:#a9c4b8;
+  --radius:22px; --shadow:0 24px 60px rgba(6,32,24,.14);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#050f0c;--surface:#0b1d17;--surface2:#10271f;--ink:#eef7f2;--muted:#a9c4b8;--line:#1d3830;--accent:#2ee6a8;--accent-ink:#04120c;--shadow:0 24px 60px rgba(0,0,0,.45)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Manrope",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:"Archivo",sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0}
+p{margin:0}
+.mono{font-family:"JetBrains Mono",monospace}
+
+/* ---------- Nav ---------- */
+.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--dark) 88%,transparent);backdrop-filter:blur(14px);color:#fff;border-bottom:1px solid var(--dark-line)}
+.nav-in{display:flex;align-items:center;gap:28px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Archivo";font-weight:800;font-size:1.25rem;letter-spacing:-.02em;padding:8px 0}
+.logo b{color:var(--mint);font-weight:800}
+.logo-mark{width:36px;height:36px;border-radius:11px;background:var(--lime);display:grid;place-items:center;flex:none}
+.logo-mark svg{width:20px;height:20px}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{padding:10px 14px;border-radius:999px;font-weight:600;font-size:.95rem;color:#dcebe3}
+.nav-links a:hover{background:rgba(255,255,255,.09);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;cursor:pointer;border-radius:999px;padding:13px 24px;font-weight:800;font-size:.98rem;transition:transform .18s ease,background .18s ease;min-height:48px}
+.btn:hover{transform:translateY(-2px)}
+.btn-lime{background:var(--lime);color:#0a1a10}
+.btn-lime:hover{background:#d8ff8a}
+.btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
+.btn-ghost:hover{border-color:#fff}
+.btn-dark{background:var(--ink);color:var(--bg)}
+.btn-accent{background:var(--accent);color:var(--accent-ink)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-wa{background:#1ebe5d;color:#04160b}
+.btn-wa:hover{background:#25d366}
+.wa-float{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:40;display:inline-flex;align-items:center;gap:9px;background:#1ebe5d;color:#04160b;font-weight:800;border-radius:999px;padding:14px 20px;box-shadow:0 16px 36px rgba(4,60,30,.35);transition:transform .18s ease,background .18s ease}
+.wa-float:hover{transform:translateY(-2px);background:#25d366}
+.wa-float svg{width:23px;height:23px}
+.final-ctas{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.foot-contact a{display:inline-flex;align-items:center;gap:9px;font-weight:800;color:#fff;padding:10px 4px}
+.foot-contact a:hover{color:var(--mint)}
+.foot-contact svg{width:20px;height:20px;color:#25d366}
+.foot-contact small{border:0;padding:0;margin:0;color:var(--dark-muted);font-weight:600}
+.nav .btn{padding:10px 20px;min-height:44px}
+.menu-btn{display:none;margin-left:auto;background:rgba(255,255,255,.08);border:1px solid var(--dark-line);color:#fff;border-radius:12px;width:44px;height:44px;cursor:pointer;font-size:1.2rem}
+
+/* ---------- Hero ---------- */
+.hero{background:var(--dark);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 90% 80% at 50% 0%,#000 30%,transparent 100%)}
+.hero::after{content:"";position:absolute;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(46,230,168,.20),transparent 65%);top:-280px;right:-160px;pointer-events:none}
+.hero-in{position:relative;z-index:1;padding:76px 0 84px;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(201,241,111,.45);color:var(--lime);border-radius:999px;padding:7px 15px;font-size:.85rem;font-weight:700}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--mint);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.hero h1{font-size:clamp(2.6rem,5.6vw,4.3rem);font-weight:900;margin:24px 0 20px}
+.hero h1 .hl{color:var(--lime);position:relative;white-space:nowrap}
+.hero h1 .hl svg{position:absolute;left:0;right:0;bottom:-8px;width:100%;height:10px}
+.hero-sub{font-size:1.16rem;color:var(--dark-muted);max-width:34rem}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin:34px 0 40px}
+.hero-proof{display:flex;flex-wrap:wrap;gap:10px 26px;color:#dcebe3;font-weight:600;font-size:.94rem}
+.hero-proof span{display:inline-flex;align-items:center;gap:8px}
+.check{width:20px;height:20px;border-radius:50%;background:rgba(46,230,168,.18);display:inline-grid;place-items:center;flex:none}
+.check svg{width:11px;height:11px}
+
+/* Showcase mock */
+.showcase{position:relative}
+.tabs{display:flex;gap:6px;background:rgba(255,255,255,.07);border:1px solid var(--dark-line);border-radius:999px;padding:5px;width:fit-content;margin:0 auto 18px;position:relative;z-index:2}
+.tabs button{border:0;background:transparent;color:#cfe3d9;font-weight:800;padding:10px 20px;border-radius:999px;cursor:pointer;min-height:42px}
+.tabs button[aria-selected="true"]{background:var(--lime);color:#0a1a10}
+.stage{background:linear-gradient(160deg,#0d2a20,#081a13);border:1px solid var(--dark-line);border-radius:26px;padding:22px;min-height:430px;box-shadow:0 40px 80px rgba(0,0,0,.45);position:relative;overflow:hidden}
+.panel{display:none;animation:fade .45s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.browser{background:#f7faf8;color:#0a1a16;border-radius:16px;overflow:hidden;box-shadow:0 20px 44px rgba(0,0,0,.35)}
+.browser-bar{display:flex;align-items:center;gap:7px;background:#e6eee9;padding:11px 14px}
+.dot{width:11px;height:11px;border-radius:50%}
+.url{margin-left:10px;background:#fff;border-radius:8px;padding:4px 12px;font-size:.78rem;color:#52665e;font-family:"JetBrains Mono",monospace;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site-mock{padding:30px 30px 34px}
+.site-mock .tag{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#00a86b}
+.site-mock h3{font-size:1.9rem;font-weight:900;margin:10px 0 10px;max-width:15ch}
+.site-mock p{color:#52665e;font-size:.95rem;max-width:38ch}
+.mock-cta{display:inline-block;margin-top:18px;background:#0a1a16;color:#fff;font-weight:800;padding:11px 22px;border-radius:999px;font-size:.9rem}
+.mock-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.mock-cards div{background:#eef4f0;border-radius:14px;padding:14px}
+.mock-cards b{display:block;font-family:"Archivo";font-size:1.05rem}
+.mock-cards span{font-size:.8rem;color:#52665e}
+.phone{width:238px;margin:0 auto;background:#0a0f0d;border-radius:38px;padding:12px;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.phone-screen{background:#f7faf8;color:#0a1a16;border-radius:29px;padding:22px 18px 20px;min-height:392px}
+.phone-screen small{color:#00a86b;font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.68rem}
+.phone-screen h3{font-size:1.35rem;font-weight:900;margin:6px 0 16px}
+.app-row{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #e0eae4;border-radius:16px;padding:13px;margin-bottom:10px}
+.app-row .ic{width:38px;height:38px;border-radius:12px;background:#dff5e9;display:grid;place-items:center;flex:none}
+.app-row b{display:block;font-size:.9rem;line-height:1.3}
+.app-row span{font-size:.78rem;color:#52665e}
+.app-btn{margin-top:14px;background:#00a86b;color:#fff;text-align:center;font-weight:800;border-radius:999px;padding:13px}
+.dash{background:#f7faf8;color:#0a1a16;border-radius:16px;overflow:hidden;box-shadow:0 20px 44px rgba(0,0,0,.35);display:grid;grid-template-columns:150px 1fr;min-height:386px}
+.dash-side{background:#0b2019;color:#cfe3d9;padding:20px 16px}
+.dash-side b{color:#fff;font-family:"Archivo";display:block;margin-bottom:20px}
+.dash-side span{display:block;padding:9px 11px;border-radius:10px;font-size:.86rem;font-weight:600;margin-bottom:4px}
+.dash-side span.on{background:rgba(201,241,111,.18);color:var(--lime)}
+.dash-main{padding:22px}
+.dash-main h3{font-size:1.25rem;font-weight:900}
+.dash-main>p{color:#52665e;font-size:.88rem;margin:4px 0 18px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:14px}
+.kpis div{background:#fff;border:1px solid #e0eae4;border-radius:14px;padding:13px}
+.kpis span{font-size:.72rem;color:#52665e;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.kpis b{display:block;font-family:"Archivo";font-size:1.15rem;margin-top:2px}
+.bars{display:flex;align-items:flex-end;gap:9px;height:118px;background:#fff;border:1px solid #e0eae4;border-radius:14px;padding:16px}
+.bars i{flex:1;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,#2ee6a8,#00a86b);animation:grow 1s ease both}
+@keyframes grow{from{height:8%} }
+.float-chip{position:absolute;z-index:3;background:#fff;color:#0a1a16;border-radius:14px;padding:11px 15px;font-weight:800;font-size:.86rem;box-shadow:0 16px 36px rgba(0,0,0,.35);display:flex;align-items:center;gap:9px}
+.chip-a{top:64px;left:-14px;animation:floaty 5s ease-in-out infinite}
+.chip-b{bottom:26px;right:-10px;animation:floaty 6s ease-in-out infinite reverse}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.float-chip .check{background:#dff5e9}
+
+/* Marquee */
+.marquee-wrap{overflow:hidden;padding:10px 0;background:var(--dark)}
+.marquee{background:var(--lime);color:#0a1a10;overflow:hidden;padding:15px 0;transform:rotate(-.6deg);width:calc(100% + 24px);margin-left:-12px}
+.marquee-track{display:flex;gap:0;width:max-content;animation:scroll 26s linear infinite;font-family:"Archivo";font-weight:800;font-size:1.02rem;white-space:nowrap}
+.marquee-track span{padding:0 18px;display:inline-flex;align-items:center;gap:36px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* Sections */
+section{padding:96px 0}
+.sec-head{max-width:44rem;margin-bottom:52px}
+.sec-head.center{margin-inline:auto;text-align:center}
+.kicker{font-family:"JetBrains Mono",monospace;font-size:.82rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.sec-head h2{font-size:clamp(2rem,4vw,3rem);font-weight:900;margin:14px 0 14px}
+.sec-head p{color:var(--muted);font-size:1.08rem}
+
+/* Services */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.svc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:34px 30px;position:relative;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
+.svc:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.svc .num{font-family:"JetBrains Mono",monospace;color:var(--muted);font-size:.85rem}
+.svc-icon{width:58px;height:58px;border-radius:17px;display:grid;place-items:center;margin:20px 0 22px}
+.svc-icon svg{width:27px;height:27px}
+.svc:nth-child(1) .svc-icon{background:#dff5e9;color:#00734a}
+.svc:nth-child(2) .svc-icon{background:#fff0d6;color:#9a6200}
+.svc:nth-child(3) .svc-icon{background:#e2e9ff;color:#2b4acb}
+@media(prefers-color-scheme:dark){.svc:nth-child(1) .svc-icon{background:#123528;color:#2ee6a8}.svc:nth-child(2) .svc-icon{background:#3a2c10;color:#ffc95e}.svc:nth-child(3) .svc-icon{background:#1c2a55;color:#93aaff}}
+.svc h3{font-size:1.55rem;font-weight:800;margin-bottom:10px}
+.svc>p{color:var(--muted);margin-bottom:22px}
+.svc ul{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:11px}
+.svc li{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:.96rem}
+.svc li .check{margin-top:2px;background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.svc a.more{font-weight:800;color:var(--accent);display:inline-flex;gap:7px;padding:8px 0;transition:gap .2s}
+.svc a.more:hover{gap:12px}
+
+/* Process */
+.process-sec{background:var(--dark);color:#fff;border-radius:36px;margin:0 14px;padding:88px 0}
+.process-sec .sec-head p{color:var(--dark-muted)}
+.process-sec .kicker{color:var(--lime)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.step{padding:30px 26px 10px;border-top:2px solid rgba(255,255,255,.14);position:relative}
+.step::before{content:"";position:absolute;top:-7px;left:26px;width:12px;height:12px;border-radius:50%;background:var(--dark);border:3px solid var(--mint)}
+.step .n{font-family:"JetBrains Mono",monospace;color:var(--lime);font-weight:700;font-size:.85rem}
+.step h3{font-size:1.3rem;font-weight:800;margin:12px 0 9px}
+.step p{color:var(--dark-muted);font-size:.96rem}
+
+/* Bento */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.tile.big{grid-column:span 2;background:var(--dark2);color:#fff;border-color:transparent;position:relative;overflow:hidden}
+.tile.big p{color:var(--dark-muted)}
+.tile h3{font-size:1.22rem;font-weight:800;margin:16px 0 8px}
+.tile p{color:var(--muted);font-size:.96rem}
+.tile .ticon{width:46px;height:46px;border-radius:14px;background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent);display:grid;place-items:center}
+.tile .ticon svg{width:22px;height:22px}
+.tile.big .ticon{background:rgba(201,241,111,.16);color:var(--lime)}
+.code{font-family:"JetBrains Mono",monospace;font-size:.84rem;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px 18px;margin-top:20px;line-height:1.75;overflow-x:auto;white-space:pre}
+.code .g{color:var(--mint)} .code .y{color:var(--lime)} .code .c{color:#7d9a8d}
+
+/* Audiences */
+.audiences{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.aud{border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:transparent;transition:background .2s,transform .2s}
+.aud:hover{background:var(--surface);transform:translateY(-4px)}
+.aud .emoji-ic{font-size:1.7rem;line-height:1}
+.aud h3{font-size:1.12rem;font-weight:800;margin:14px 0 7px}
+.aud p{color:var(--muted);font-size:.94rem}
+
+/* Briefing */
+.briefing-sec{padding-top:20px}
+.briefing{display:grid;grid-template-columns:1.1fr .9fr;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:30px;overflow:hidden;box-shadow:var(--shadow)}
+.brief-form{padding:42px}
+.brief-form h2{font-size:clamp(1.7rem,3vw,2.3rem);font-weight:900;margin:12px 0 10px}
+.brief-form>p{color:var(--muted);margin-bottom:30px}
+.field{margin-bottom:26px}
+.field>label,.field legend{font-weight:800;display:block;margin-bottom:12px;font-size:.98rem}
+fieldset.field{border:0;margin:0 0 26px;padding:0}
+.pills{display:flex;flex-wrap:wrap;gap:9px}
+.pill{position:relative}
+.pill input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.pill span{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border:1.5px solid var(--line);border-radius:999px;font-weight:700;cursor:pointer;transition:all .15s;background:var(--bg)}
+.pill input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pill input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+select,textarea,input[type="text"]{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:13px 16px;background:var(--bg);color:var(--ink);min-height:50px}
+textarea{resize:vertical;min-height:96px}
+select:focus,textarea:focus,input[type="text"]:focus{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);border-color:var(--accent)}
+.brief-out{background:var(--dark);color:#fff;padding:42px;display:flex;flex-direction:column}
+.brief-out h3{font-size:1.3rem;font-weight:800;margin-bottom:8px}
+.brief-out>p{color:var(--dark-muted);font-size:.95rem;margin-bottom:22px}
+.brief-box{flex:1;background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.28);border-radius:16px;padding:20px;font-family:"JetBrains Mono",monospace;font-size:.88rem;line-height:1.8;white-space:pre-wrap;word-break:break-word;color:#dcebe3;min-height:220px}
+.brief-actions{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+.copy-msg{font-size:.9rem;color:var(--lime);font-weight:700;align-self:center;min-height:1.4em}
+
+/* FAQ */
+.faq{max-width:820px;margin-inline:auto;display:grid;gap:12px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:6px 24px}
+.faq summary{cursor:pointer;font-weight:800;font-family:"Archivo";font-size:1.05rem;padding:16px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.5rem;color:var(--accent);flex:none;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--muted);padding-bottom:20px}
+
+/* Final CTA + footer */
+.final{background:var(--lime);color:#0a1a10;border-radius:36px;margin:0 14px 14px;padding:84px 24px;text-align:center;position:relative;overflow:hidden}
+.final h2{font-size:clamp(2.1rem,5vw,3.6rem);font-weight:900;max-width:18ch;margin:0 auto 16px}
+.final p{font-size:1.12rem;color:#2c4423;max-width:36rem;margin:0 auto 34px}
+.final .btn-dark{font-size:1.05rem;padding:16px 34px}
+footer{background:var(--dark);color:var(--dark-muted);padding:56px 0 118px}
+.foot{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start;justify-content:space-between}
+footer .logo{color:#fff}
+.foot nav{display:flex;flex-wrap:wrap;gap:6px}
+.foot nav a{padding:10px 13px;border-radius:999px;font-weight:600}
+.foot nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+.foot small{display:block;width:100%;border-top:1px solid var(--dark-line);padding-top:24px;margin-top:8px}
+
+.reveal{transform:translateY(14px);transition:transform .7s ease}
+.reveal.in{transform:none}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}.reveal{opacity:1;transform:none}
+}
+@media(max-width:980px){
+  .hero-in{grid-template-columns:1fr;gap:48px;padding:56px 0 68px}
+  .services{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr;gap:34px 0}
+  .bento{grid-template-columns:1fr 1fr}
+  .audiences{grid-template-columns:1fr 1fr}
+  .briefing{grid-template-columns:1fr}
+  .nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:var(--dark);flex-direction:column;padding:14px 20px 22px;border-bottom:1px solid var(--dark-line)}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:14px 12px}
+  .menu-btn{display:grid;place-items:center}
+  .nav .btn{display:none}
+  section{padding:70px 0}
+}
+@media(max-width:560px){
+  .wrap{width:calc(100% - 32px)}
+  .steps,.bento,.audiences{grid-template-columns:1fr}
+  .tile.big{grid-column:span 1}
+  .stage{padding:14px;min-height:0}
+  .dash{grid-template-columns:1fr}
+  .dash-side{display:none}
+  .mock-cards{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .kpis b{font-size:.95rem}
+  .chip-a{left:2px;top:56px}
+  .chip-b{right:2px}
+  .brief-form,.brief-out{padding:30px 24px}
+  .hero-ctas{flex-direction:column}
+  .hero-ctas .btn{width:100%}
+  .tabs button{padding:10px 15px}
+  .process-sec,.final{margin-inline:8px;border-radius:26px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="validahost — início">
+      <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#0a1a10" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      valida<b>host</b>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="navLinks" aria-label="Navegação principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#processo">Processo</a>
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#faq">Perguntas frequentes</a>
+    </nav>
+    <a class="btn btn-lime" href="#briefing">Solicitar orçamento</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <span class="badge"><i></i> Sites · Apps · Sistemas sob medida</span>
+        <h1>Sua ideia, validada. Seu produto, <span class="hl">no ar.<svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 Q 100 -2 198 6" stroke="#2ee6a8" stroke-width="4" fill="none" stroke-linecap="round"/></svg></span></h1>
+        <p class="hero-sub">A <strong>validahost</strong> cria sites, aplicativos e sistemas que unem design bonito, tecnologia sólida e foco em resultado — para sua empresa vender mais, atender melhor e crescer sem travar.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-lime" href="#briefing">Começar meu projeto →</a>
+          <a class="btn btn-wa" href="https://wa.me/5564996443660?text=Ol%C3%A1%2C%20validahost!%20Quero%20um%20or%C3%A7amento%20para%20meu%20projeto." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> Chamar no WhatsApp</a>
+          <a class="btn btn-ghost" href="#servicos">Ver o que criamos</a>
+        </div>
+        <div class="hero-proof">
+          <span><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#2ee6a8" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Design sob medida</span>
+          <span><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#2ee6a8" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Código limpo e rápido</span>
+          <span><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#2ee6a8" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Suporte próximo</span>
+        </div>
+      </div>
+
+      <div class="showcase">
+        <div class="float-chip chip-a"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#00a86b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Deploy concluído</div>
+        <div class="float-chip chip-b"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#00a86b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span> SSL ativo · Seguro</div>
+        <div class="tabs" role="tablist" aria-label="Exemplos do que criamos">
+          <button role="tab" aria-selected="true" data-panel="p-site">Sites</button>
+          <button role="tab" aria-selected="false" data-panel="p-app">Apps</button>
+          <button role="tab" aria-selected="false" data-panel="p-sistema">Sistemas</button>
+        </div>
+        <div class="stage">
+          <div class="panel active" id="p-site" role="tabpanel">
+            <div class="browser">
+              <div class="browser-bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span class="url">🔒 suaempresa.com.br</span></div>
+              <div class="site-mock">
+                <span class="tag">Sua marca em destaque</span>
+                <h3>Um site que vende por você, 24h por dia.</h3>
+                <p>Rápido, bonito em qualquer tela e pensado para transformar visitas em clientes.</p>
+                <span class="mock-cta">Pedir orçamento</span>
+                <div class="mock-cards">
+                  <div><b>⚡ Rápido</b><span>Carrega em instantes</span></div>
+                  <div><b>📱 Responsivo</b><span>Perfeito no celular</span></div>
+                  <div><b>🔍 No Google</b><span>SEO desde o início</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="panel" id="p-app" role="tabpanel">
+            <div class="phone">
+              <div class="phone-screen">
+                <small>Seu aplicativo</small>
+                <h3>Olá! 👋<br>O que vamos fazer hoje?</h3>
+                <div class="app-row"><span class="ic">🛒</span><div><b>Novos pedidos</b><span>Acompanhe em tempo real</span></div></div>
+                <div class="app-row"><span class="ic">💬</span><div><b>Mensagens</b><span>Fale com seus clientes</span></div></div>
+                <div class="app-row"><span class="ic">🔔</span><div><b>Notificações</b><span>Avise e fidelize</span></div></div>
+                <div class="app-btn">Continuar</div>
+              </div>
+            </div>
+          </div>
+          <div class="panel" id="p-sistema" role="tabpanel">
+            <div class="dash">
+              <div class="dash-side"><b>Seu sistema</b><span class="on">▦ Painel</span><span>👥 Clientes</span><span>📦 Pedidos</span><span>💰 Financeiro</span><span>⚙️ Ajustes</span></div>
+              <div class="dash-main">
+                <h3>Visão geral</h3>
+                <p>Sua operação organizada em um só lugar.</p>
+                <div class="kpis">
+                  <div><span>Vendas</span><b>Em alta ↑</b></div>
+                  <div><span>Pedidos</span><b>Organizados</b></div>
+                  <div><span>Equipe</span><b>Conectada</b></div>
+                </div>
+                <div class="bars" aria-hidden="true">
+                  <i style="height:38%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:66%"></i><i style="height:58%"></i><i style="height:80%"></i><i style="height:72%"></i><i style="height:96%"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee-wrap"><div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack"></div>
+  </div></div>
+
+  <!-- SERVIÇOS -->
+  <section id="servicos">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">// o que criamos</span>
+        <h2>Tudo que sua empresa precisa para existir — e crescer — no digital</h2>
+        <p>Do primeiro site ao sistema que organiza toda a operação: projetamos, desenvolvemos e colocamos no ar com cuidado em cada detalhe.</p>
+      </div>
+      <div class="services">
+        <article class="svc reveal">
+          <span class="num">01</span>
+          <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M6.5 6.5h.01M9.5 6.5h.01"/></svg></div>
+          <h3>Sites que convertem</h3>
+          <p>Sites institucionais, landing pages e lojas virtuais rápidos, bonitos e feitos para gerar contato e venda.</p>
+          <ul>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Landing pages e sites institucionais</li>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span> E-commerce completo</li>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span> SEO e performance desde o início</li>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Painel fácil para você atualizar</li>
+          </ul>
+          <a class="more" href="#briefing" data-tipo="Site / Landing page">Quero um site <span>→</span></a>
+        </article>
+
+        <article class="svc reveal">
+          <span class="num">02</span>
+          <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></div>
+          <h3>Apps que as pessoas usam</h3>
+          <p>Aplicativos para iOS e Android com experiência fluida, do MVP enxuto ao produto completo e escalável.</p>
+          <ul>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span> iOS e Android com uma base só</li>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Login, pagamentos e notificações</li>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Publicação nas lojas inclusa</li>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span> MVP rápido para validar a ideia</li>
+          </ul>
+          <a class="more" href="#briefing" data-tipo="Aplicativo (iOS / Android)">Quero um app <span>→</span></a>
+        </article>
+
+        <article class="svc reveal">
+          <span class="num">03</span>
+          <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg></div>
+          <h3>Sistemas que organizam</h3>
+          <p>Sistemas web sob medida para automatizar processos, centralizar dados e dar controle total da operação.</p>
+          <ul>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Painéis, ERPs e CRMs sob medida</li>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Automações e integrações (APIs)</li>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Relatórios e dashboards em tempo real</li>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Segurança e controle de acesso</li>
+          </ul>
+          <a class="more" href="#briefing" data-tipo="Sistema web / Painel">Quero um sistema <span>→</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESSO -->
+  <div class="process-sec" id="processo">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">// como trabalhamos</span>
+        <h2>Um processo claro, do primeiro papo ao lançamento</h2>
+        <p>Você acompanha cada etapa, aprova cada entrega e sabe exatamente em que pé o projeto está — sem surpresas.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><span class="n">PASSO 01</span><h3>Descoberta</h3><p>Entendemos seu negócio, seu público e o objetivo do projeto para desenhar a solução certa — nem maior, nem menor.</p></div>
+        <div class="step reveal"><span class="n">PASSO 02</span><h3>Design</h3><p>Criamos as telas e a identidade visual do produto. Você vê, opina e aprova antes de qualquer linha de código.</p></div>
+        <div class="step reveal"><span class="n">PASSO 03</span><h3>Desenvolvimento</h3><p>Construímos com código limpo, testes e entregas parciais para você acompanhar o progresso de perto.</p></div>
+        <div class="step reveal"><span class="n">PASSO 04</span><h3>Lançamento e evolução</h3><p>Colocamos no ar, treinamos você e sua equipe e seguimos ao lado com suporte e melhorias contínuas.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIFERENCIAIS -->
+  <section id="diferenciais">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">// por que a validahost</span>
+        <h2>Tecnologia séria, atendimento humano</h2>
+        <p>Não entregamos só um produto bonito: entregamos uma base sólida para o seu negócio crescer com segurança.</p>
+      </div>
+      <div class="bento">
+        <div class="tile big reveal">
+          <div class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/></svg></div>
+          <h3>Código limpo, produto seu</h3>
+          <p>Arquitetura organizada e documentada, sem amarras: o projeto é seu, pronto para evoluir com qualquer equipe no futuro.</p>
+          <div class="code"><span class="c">// seu projeto, do seu jeito</span>
+<span class="g">validahost</span>.criar({
+  tipo: <span class="y">"site + app + sistema"</span>,
+  qualidade: <span class="y">"validada ✓"</span>
+})</div>
+        </div>
+        <div class="tile reveal">
+          <div class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></div>
+          <h3>Performance</h3>
+          <p>Páginas leves e rápidas: cada segundo a menos de espera é cliente a mais ficando.</p>
+        </div>
+        <div class="tile reveal">
+          <div class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4.5"/></svg></div>
+          <h3>Segurança</h3>
+          <p>Certificado SSL, boas práticas de proteção de dados e controle de acesso em tudo que entregamos.</p>
+        </div>
+        <div class="tile reveal">
+          <div class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+          <h3>Encontrável no Google</h3>
+          <p>Estrutura pensada para SEO desde o primeiro dia, para seu cliente te achar quando procurar.</p>
+        </div>
+        <div class="tile reveal">
+          <div class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V10M10 19V5M16 19v-8M22 19H2"/></svg></div>
+          <h3>Pronto para escalar</h3>
+          <p>Comece enxuto e cresça sem precisar refazer tudo: a base já nasce preparada para o próximo nível.</p>
+        </div>
+        <div class="tile reveal">
+          <div class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg></div>
+          <h3>Suporte próximo</h3>
+          <p>Você fala com quem constrói. Acompanhamento de verdade depois do lançamento, sem robôs.</p>
+        </div>
+        <div class="tile reveal">
+          <div class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+          <h3>Prazo e preço claros</h3>
+          <p>Escopo fechado, cronograma combinado e atualizações constantes. Sem surpresa no meio do caminho.</p>
+        </div>
+      </div>
+
+      <div style="height:72px"></div>
+      <div class="sec-head reveal" style="margin-bottom:36px">
+        <span class="kicker">// para quem é</span>
+        <h2 style="font-size:clamp(1.7rem,3.4vw,2.4rem)">Feito para o seu momento</h2>
+      </div>
+      <div class="audiences">
+        <div class="aud reveal"><div class="emoji-ic">🚀</div><h3>Startups e ideias novas</h3><p>Valide sua ideia com um MVP rápido e profissional, sem gastar o orçamento inteiro.</p></div>
+        <div class="aud reveal"><div class="emoji-ic">🏢</div><h3>Empresas em crescimento</h3><p>Profissionalize a presença digital e automatize processos que hoje tomam tempo da equipe.</p></div>
+        <div class="aud reveal"><div class="emoji-ic">🛍️</div><h3>Lojas e e-commerces</h3><p>Venda online com uma loja rápida, segura e fácil de gerenciar no dia a dia.</p></div>
+        <div class="aud reveal"><div class="emoji-ic">💼</div><h3>Profissionais e serviços</h3><p>Um site que transmite credibilidade e transforma indicações em pedidos de orçamento.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRIEFING -->
+  <section class="briefing-sec" id="briefing">
+    <div class="wrap">
+      <div class="briefing reveal">
+        <form class="brief-form" id="briefForm">
+          <span class="kicker">// vamos tirar do papel?</span>
+          <h2>Monte seu briefing em 1 minuto</h2>
+          <p>Responda rapidinho e gere um resumo pronto para enviar. A gente usa isso para te passar um orçamento certeiro.</p>
+
+          <fieldset class="field">
+            <legend>1. O que você quer criar?</legend>
+            <div class="pills" id="tipoPills">
+              <label class="pill"><input type="radio" name="tipo" value="Site / Landing page" checked><span>🌐 Site</span></label>
+              <label class="pill"><input type="radio" name="tipo" value="Aplicativo (iOS / Android)"><span>📱 Aplicativo</span></label>
+              <label class="pill"><input type="radio" name="tipo" value="Sistema web / Painel"><span>▦ Sistema</span></label>
+              <label class="pill"><input type="radio" name="tipo" value="Loja virtual (e-commerce)"><span>🛒 Loja virtual</span></label>
+              <label class="pill"><input type="radio" name="tipo" value="Ainda não sei — quero uma consultoria"><span>🤔 Ainda não sei</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>2. O que o projeto precisa ter?</legend>
+            <div class="pills">
+              <label class="pill"><input type="checkbox" name="feat" value="Design personalizado"><span>Design personalizado</span></label>
+              <label class="pill"><input type="checkbox" name="feat" value="Pagamentos online"><span>Pagamentos online</span></label>
+              <label class="pill"><input type="checkbox" name="feat" value="Área de login / clientes"><span>Área de login</span></label>
+              <label class="pill"><input type="checkbox" name="feat" value="Agendamento"><span>Agendamento</span></label>
+              <label class="pill"><input type="checkbox" name="feat" value="Integração com WhatsApp"><span>WhatsApp</span></label>
+              <label class="pill"><input type="checkbox" name="feat" value="Painel administrativo"><span>Painel administrativo</span></label>
+              <label class="pill"><input type="checkbox" name="feat" value="SEO / aparecer no Google"><span>Aparecer no Google</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="prazo">3. Qual o prazo ideal?</label>
+            <select id="prazo">
+              <option>O quanto antes</option>
+              <option selected>Nos próximos 1–2 meses</option>
+              <option>Sem pressa — quero fazer bem feito</option>
+              <option>Ainda estou pesquisando</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="objetivo">4. Conte um pouco da ideia (opcional)</label>
+            <textarea id="objetivo" placeholder="Ex.: tenho uma clínica e quero um site com agendamento online para reduzir ligações…"></textarea>
+          </div>
+
+          <button class="btn btn-accent" type="submit" style="width:100%">Gerar meu briefing ✓</button>
+        </form>
+
+        <div class="brief-out">
+          <h3>Seu briefing</h3>
+          <p>Confira o resumo e envie direto para o nosso WhatsApp — a mensagem já vai preenchida.</p>
+          <div class="brief-box" id="briefBox">Preencha ao lado e clique em “Gerar meu briefing” — o resumo aparece aqui, prontinho para enviar pelo WhatsApp. ✨</div>
+          <div class="brief-actions">
+            <a class="btn btn-wa" id="waSend" href="https://wa.me/5564996443660?text=Ol%C3%A1%2C%20validahost!%20Quero%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> Enviar pelo WhatsApp</a>
+            <button class="btn btn-lime" id="copyBtn" type="button">Copiar briefing</button>
+            <span class="copy-msg" id="copyMsg" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:30px">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <span class="kicker">// dúvidas comuns</span>
+        <h2>Perguntas frequentes</h2>
+      </div>
+      <div class="faq">
+        <details class="reveal"><summary>Quanto custa criar um site, app ou sistema?</summary><p>Depende do escopo: um site institucional é bem diferente de um sistema completo. Por isso trabalhamos com orçamento fechado após entender sua necessidade — você sabe o valor total antes de começar, sem surpresas. Monte o briefing acima para receber uma proposta certeira.</p></details>
+        <details class="reveal"><summary>Em quanto tempo meu projeto fica pronto?</summary><p>Sites costumam levar de algumas semanas; apps e sistemas variam conforme as funcionalidades. No início do projeto você recebe um cronograma claro, com entregas parciais para acompanhar tudo de perto.</p></details>
+        <details class="reveal"><summary>Eu consigo atualizar o site sozinho depois?</summary><p>Sim. Entregamos um painel simples de usar e treinamos você (e sua equipe) para atualizar textos, fotos e produtos sem depender de ninguém. E se preferir, cuidamos disso para você.</p></details>
+        <details class="reveal"><summary>Vocês cuidam da hospedagem e do domínio?</summary><p>Sim — configuramos domínio, hospedagem, certificado de segurança (SSL) e e-mails profissionais, e deixamos tudo funcionando. Você só precisa aprovar e divulgar.</p></details>
+        <details class="reveal"><summary>E depois que o projeto entra no ar?</summary><p>Seguimos ao seu lado com suporte, manutenção, atualizações de segurança e evolução do produto conforme o negócio cresce. Lançar é só o começo.</p></details>
+        <details class="reveal"><summary>Já tenho um site/sistema. Vocês reformulam?</summary><p>Com certeza. Analisamos o que existe, aproveitamos o que funciona e reconstruímos o que está travando seu crescimento — com migração segura dos seus dados e conteúdo.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <div class="final reveal">
+    <h2>Pronto para validar sua próxima grande ideia?</h2>
+    <p>Conte para a gente o que você quer construir. A primeira conversa é sem compromisso — e já sai com um caminho claro.</p>
+    <div class="final-ctas">
+      <a class="btn btn-dark" href="#briefing">Montar meu briefing →</a>
+      <a class="btn btn-wa" href="https://wa.me/5564996443660?text=Ol%C3%A1%2C%20validahost!%20Quero%20um%20or%C3%A7amento%20para%20meu%20projeto." target="_blank" rel="noopener" style="font-size:1.05rem;padding:16px 34px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> (64) 99644-3660</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="#top">
+      <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#0a1a10" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      valida<b>host</b>
+    </a>
+    <div class="foot-contact">
+      <small>Fale com a gente no WhatsApp</small>
+      <a href="https://wa.me/5564996443660?text=Ol%C3%A1%2C%20validahost!%20Quero%20um%20or%C3%A7amento%20para%20meu%20projeto." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> (64) 99644-3660</a>
+    </div>
+    <nav aria-label="Rodapé">
+      <a href="#servicos">Serviços</a>
+      <a href="#processo">Processo</a>
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#briefing">Orçamento</a>
+      <a href="#faq">Perguntas frequentes</a>
+    </nav>
+    <small>© <span id="year"></span> validahost — Criação de sites, aplicativos e sistemas. Sua ideia, validada. Seu produto, no ar. ✓</small>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5564996443660?text=Ol%C3%A1%2C%20validahost!%20Quero%20um%20or%C3%A7amento%20para%20meu%20projeto." target="_blank" rel="noopener" aria-label="Chamar a validahost no WhatsApp: (64) 99644-3660">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+  WhatsApp
+</a>
+
+<script>
+// Menu mobile
+var menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',function(){
+  var open=navLinks.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded',open);
+  menuBtn.textContent=open?'✕':'☰';
+});
+navLinks.addEventListener('click',function(e){
+  if(e.target.tagName==='A'){navLinks.classList.remove('open');menuBtn.textContent='☰';menuBtn.setAttribute('aria-expanded','false');}
+});
+
+// Tabs do showcase
+var tabs=document.querySelectorAll('.tabs button');
+tabs.forEach(function(tab){
+  tab.addEventListener('click',function(){
+    tabs.forEach(function(t){t.setAttribute('aria-selected','false');});
+    tab.setAttribute('aria-selected','true');
+    document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active');});
+    document.getElementById(tab.dataset.panel).classList.add('active');
+  });
+});
+// Rotação automática suave (pausa ao interagir)
+var autoIdx=0,autoTimer=setInterval(rotate,4200);
+function rotate(){autoIdx=(autoIdx+1)%tabs.length;tabs[autoIdx].click();}
+document.querySelector('.showcase').addEventListener('pointerdown',function(){clearInterval(autoTimer);},{once:true});
+
+// Marquee
+var items=['Sites institucionais','Landing pages','Lojas virtuais','Apps iOS e Android','Sistemas web','Painéis administrativos','Automações','Integrações e APIs','SEO','Suporte contínuo'];
+var half=items.map(function(i){return '<span>'+i+' <span aria-hidden="true">✓</span></span>';}).join('');
+document.getElementById('marqueeTrack').innerHTML=half+half;
+
+// Links "Quero um..." pré-selecionam o tipo no briefing
+document.querySelectorAll('[data-tipo]').forEach(function(link){
+  link.addEventListener('click',function(){
+    var radio=document.querySelector('input[name="tipo"][value="'+link.dataset.tipo+'"]');
+    if(radio)radio.checked=true;
+  });
+});
+
+// Gerador de briefing + envio pelo WhatsApp
+var briefBox=document.getElementById('briefBox'),copyMsg=document.getElementById('copyMsg'),waSend=document.getElementById('waSend');
+var WA_NUMBER='5564996443660';
+function gerarBriefing(){
+  var tipo=document.querySelector('input[name="tipo"]:checked').value;
+  var feats=[].map.call(document.querySelectorAll('input[name="feat"]:checked'),function(c){return c.value;});
+  var prazo=document.getElementById('prazo').value;
+  var objetivo=document.getElementById('objetivo').value.trim();
+  return 'Olá, validahost! Quero um orçamento. ✓\n\n'+
+    '📌 Projeto: '+tipo+'\n'+
+    '🧩 Precisa ter: '+(feats.length?feats.join(', '):'a definir na conversa')+'\n'+
+    '⏱️ Prazo ideal: '+prazo+
+    (objetivo?'\n\n💡 Sobre a ideia:\n'+objetivo:'');
+}
+function atualizarWhatsApp(texto){
+  waSend.href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(texto);
+}
+document.getElementById('briefForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var texto=gerarBriefing();
+  briefBox.textContent=texto;
+  atualizarWhatsApp(texto);
+  copyMsg.textContent='';
+  briefBox.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+// Mesmo sem gerar antes, o botão do WhatsApp já leva o briefing preenchido
+waSend.addEventListener('click',function(){
+  var texto=gerarBriefing();
+  briefBox.textContent=texto;
+  atualizarWhatsApp(texto);
+});
+document.getElementById('copyBtn').addEventListener('click',function(){
+  var texto=briefBox.textContent;
+  function done(){copyMsg.textContent='Copiado! É só colar e enviar ✓';}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(texto).then(done,function(){fallback();});
+  }else fallback();
+  function fallback(){
+    var ta=document.createElement('textarea');ta.value=texto;document.body.appendChild(ta);
+    ta.select();try{document.execCommand('copy');done();}catch(err){copyMsg.textContent='Selecione o texto e copie manualmente.';}
+    document.body.removeChild(ta);
+  }
+});
+
+// Reveal on scroll
+var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
